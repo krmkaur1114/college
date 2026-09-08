@@ -15,14 +15,13 @@ if (isset($_POST['flag']) && $_POST['flag'] == "submit") {
     $result = insertData("registration", $data);
 
     if ($result) {
-        $msg = "<p style='color:green; font-weight:bold;'>Registration Successfully Completed!</p>";
+        $msg = "<p style='color:#6fcf97; font-weight:bold;'>Registration Successfully Completed!</p>";
     } else {
-        $msg = "<p style='color:red; font-weight:bold;'>Registration Failed!</p>";
+        $msg = "<p style='color:#eb5757; font-weight:bold;'>Registration Failed!</p>";
     }
 }
 ?>
 
-<!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
@@ -34,17 +33,17 @@ if (isset($_POST['flag']) && $_POST['flag'] == "submit") {
 <body>
 
 <div class="top-bar">
-    <img src="static/image/logo.jpg" alt="College Logo" class="logo">
+    <img src="../static/image/logo.jpg" alt="College Logo" class="logo">
     <h1 class="college-name"><span class="college-color">Kamla Nehru College for Women</span>, <span class="phagwara-color">Phagwara</span></h1>
     <div class="phone-number"><i class="fa-solid fa-phone"></i> Phone: +91-7814533315</div>
 </div>
 
 <nav class="nav-links-container">
-    <a href="home.html" class="nav-link">Home</a>
+    <a href="../home.html" class="nav-link">Home</a>
     <a href="#" class="nav-link">About</a>
     <a href="#" class="nav-link">Academics</a>
     <a href="#" class="nav-link">Infrastructure</a>
-    <a href="register.php" class="nav-link">Register</a>
+    <a href="register.php" class="nav-link active-link">Register</a>
 </nav>
 
 <div class="register-main-container">
@@ -77,7 +76,7 @@ if (isset($_POST['flag']) && $_POST['flag'] == "submit") {
                 </select>
             </div>
 
-            <div class="form-group">
+            <div class="form-group full-width">
                 <label for="address">Address</label>
                 <textarea id="address" name="address" placeholder="Enter complete address" required></textarea>
             </div>

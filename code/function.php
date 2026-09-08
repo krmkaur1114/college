@@ -1,40 +1,47 @@
-<?php 
-function connections() { 
-    $dns = "mysql:host=localhost;dbname=my.db"; 
-    $username = "root"; 
-    $password = ""; 
+<?php
 
-    try { 
-        $conn = new PDO($dns, $username, $password); 
-        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); 
-        return $conn; 
-    } catch (PDOException $e) { 
-        echo "Not connected: " . $e->getMessage(); 
-        return null; 
-    } 
-} 
+function connections() {
+    $dns = "mysql:host=localhost;dbname=project";
+    $username = "root";
+    $password = "";
+
+    try {
+        $conn = new PDO($dns, $username, $password);
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        return $conn;
+    } catch (PDOException $e) {
+        error_log("DB Connection Error: " . $e->getMessage());
+        return null;
+    }
+}
 
 function insertData($table, $data) {
     $conn = connections();
-    if (!$conn) return false;
 
-    $fields = implode(", ", array_keys($data));
+    if (!$conn) {
+        return false;
+    }
+
+    $columns = implode(", ", array_keys($data));
     $placeholders = ":" . implode(", :", array_keys($data));
-    
-    $sql = "INSERT INTO $table ($fields) VALUES ($placeholders)";
-    
+
+    $sql = "INSERT INTO $table ($columns) VALUES ($placeholders)";
+
     try {
         $stmt = $conn->prepare($sql);
         return $stmt->execute($data);
     } catch (PDOException $e) {
-        echo "Insert Error: " . $e->getMessage();
+        error_log("Insert Error: " . $e->getMessage());
         return false;
     }
 }
 
 function updateData($table, $data, $whereCondition, $whereParams) {
     $conn = connections();
-    if (!$conn) return false;
+
+    if (!$conn) {
+        return false;
+    }
 
     $updateFields = "";
     foreach ($data as $key => $value) {
@@ -43,20 +50,23 @@ function updateData($table, $data, $whereCondition, $whereParams) {
     $updateFields = rtrim($updateFields, ", ");
 
     $sql = "UPDATE $table SET $updateFields WHERE $whereCondition";
-    
+
     try {
         $stmt = $conn->prepare($sql);
         $executeParams = array_merge($data, $whereParams);
         return $stmt->execute($executeParams);
     } catch (PDOException $e) {
-        echo "Update Error: " . $e->getMessage();
+        error_log("Update Error: " . $e->getMessage());
         return false;
     }
 }
 
 function deleteData($table, $whereCondition, $whereParams) {
     $conn = connections();
-    if (!$conn) return false;
+
+    if (!$conn) {
+        return false;
+    }
 
     $sql = "DELETE FROM $table WHERE $whereCondition";
 
@@ -64,8 +74,7 @@ function deleteData($table, $whereCondition, $whereParams) {
         $stmt = $conn->prepare($sql);
         return $stmt->execute($whereParams);
     } catch (PDOException $e) {
-        echo "Delete Error: " . $e->getMessage();
+        error_log("Delete Error: " . $e->getMessage());
         return false;
     }
 }
-?>
