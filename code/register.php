@@ -15,9 +15,9 @@ if (isset($_POST['flag']) && $_POST['flag'] == "submit") {
     $result = insertData("registration", $data);
 
     if ($result) {
-        $msg = "<p style='color:#6fcf97; font-weight:bold;'>Registration Successfully Completed!</p>";
+        $msg = "<p style='color:green; font-weight:bold;text-align:center;'>Registration Successfully Completed!</p>";
     } else {
-        $msg = "<p style='color:#eb5757; font-weight:bold;'>Registration Failed!</p>";
+        $msg = "<p style='color:red; font-weight:bold;text-align:center;'>Registration Failed!</p>";
     }
 }
 ?>
@@ -26,7 +26,7 @@ if (isset($_POST['flag']) && $_POST['flag'] == "submit") {
 <head>
     <meta charset="UTF-8">
     <title>Registration Form</title>
-    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="../static/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
@@ -39,11 +39,11 @@ if (isset($_POST['flag']) && $_POST['flag'] == "submit") {
 </div>
 
 <nav class="nav-links-container">
-    <a href="../home.html" class="nav-link">Home</a>
+    <a href="home.html" class="nav-link">Home</a>
     <a href="#" class="nav-link">About</a>
     <a href="#" class="nav-link">Academics</a>
     <a href="#" class="nav-link">Infrastructure</a>
-    <a href="register.php" class="nav-link active-link">Register</a>
+    <a href="register.php" class="nav-link">Register</a>
 </nav>
 
 <div class="register-main-container">
@@ -76,7 +76,7 @@ if (isset($_POST['flag']) && $_POST['flag'] == "submit") {
                 </select>
             </div>
 
-            <div class="form-group full-width">
+            <div class="form-group">
                 <label for="address">Address</label>
                 <textarea id="address" name="address" placeholder="Enter complete address" required></textarea>
             </div>

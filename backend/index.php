@@ -1,82 +1,78 @@
-<?php
-session_start();
-include_once('../function.php');
+<?php 
+session_start(); 
+include_once('../code/function.php'); 
 
-$msg = "";
+$msg = ""; 
 
-if (isset($_POST['flag']) && $_POST['flag'] == "login") {
+if (isset($_POST['flag']) && $_POST['flag'] == "login") { 
+    $phone = $_POST['phone']; 
+    $password = $_POST['password']; 
 
-    $phone = $_POST['phone'];
-    $password = $_POST['password'];
+    $adminPhone = "7717778178"; 
+    $adminPassword = "123456"; 
 
-    // Admin login details
-    $adminPhone = "9876543210";
-    $adminPassword = "12345";
+    if ($phone == $adminPhone && $password == $adminPassword) { 
+        $_SESSION['admin_login'] = true; 
+        $_SESSION['admin_phone'] = $phone; 
+        header("Location: dashboard.php"); 
+        exit(); 
+    } else { 
+        $msg = "<p style='color:red; font-weight:bold;'> Invalid Phone Number or Password! </p>"; 
+    } 
+} 
+?> 
 
-    if ($phone == $adminPhone && $password == $adminPassword) {
-
-        $_SESSION['admin_login'] = true;
-        $_SESSION['admin_phone'] = $phone;
-
-        header("Location: dashboard.php");
-        exit();
-
-    } else {
-
-        $msg = "<p style='color:red; font-weight:bold;'>
-                    Invalid Phone Number or Password!
-                </p>";
-    }
-}
-?>
-
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Admin Login</title>
-
+<html> 
+<head> 
+    <meta charset="UTF-8"> 
+    <title>Admin Login - Kamla Nehru College for Women</title> 
+    <link rel="stylesheet" href="../static/css/style.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
+</head> 
+<body> 
 
-<body>
-
-<div class="login-container">
-
-    <h2>Admin Login</h2>
-
-    <div class="msg">
-        <?php echo $msg; ?>
+    <div class="top-bar">
+        <img src="../static/image/logo.jpg" alt="College Logo" class="logo">
+        <h1 class="college-name">Kamla Nehru College for Women, Phagwara</h1>
+        <div class="phone-number"><i class="fa-solid fa-phone"></i> Phone: +91-7814533315</div>
     </div>
 
-    <form action="index.php" method="POST">
+    <nav class="nav-links-container">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Academics</a>
+        <a href="#" class="nav-link">Infrastructure</a>
+        <a href="register.php" class="nav-link">Register</a>
+    </nav>
 
-        <div class="form-group">
-            <label>Phone Number</label>
-            <input
-                type="tel"
-                name="phone"
-                pattern="[0-9]{10}"
-                placeholder="Enter phone number"
-                required
-            >
-        </div>
+    <div class="register-main-container"> 
+        <div class="form-container"> 
+            <h2>Admin Login</h2> 
+            <div class="msg"> 
+                <?php echo $msg; ?> 
+            </div> 
+            <form action="" method="POST"> 
+                <div class="form-group"> 
+                    <label>Phone Number</label> 
+                    <input type="tel" name="phone" pattern="[0-9]{10}" placeholder="Enter phone number" required > 
+                </div> 
+                <div class="form-group"> 
+                    <label>Password</label> 
+                    <input type="password" name="password" placeholder="Enter password" required > 
+                </div> 
+                <input type="hidden" name="flag" value="login"> 
+                
+                <div class="btn-container">
+                    <button type="submit" class="submit-btn">Login</button> 
+                </div>
+            </form> 
+        </div> 
+    </div>
 
-        <div class="form-group">
-            <label>Password</label>
-            <input
-                type="password"
-                name="password"
-                placeholder="Enter password"
-                required
-            >
-        </div>
+    <footer>
+        <p>&copy; 2026 Kamla Nehru College for Women. All Rights Reserved.</p>
+    </footer>
 
-        <input type="hidden" name="flag" value="login">
-
-        <button type="submit">OK / Login</button>
-
-    </form>
-
-</div>
-
-</body>
+</body> 
 </html>
