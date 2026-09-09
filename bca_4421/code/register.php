@@ -15,9 +15,9 @@ if (isset($_POST['flag']) && $_POST['flag'] == "submit") {
     $result = insertData("registration", $data);
 
     if ($result) {
-        $msg = "<p style='color:green; font-weight:bold;'>Registration Successfully Completed!</p>";
+        $msg = "<p style='color:green; font-weight:bold;text-align:center;'>Registration Successfully Completed!</p>";
     } else {
-        $msg = "<p style='color:red; font-weight:bold;'>Registration Failed!</p>";
+        $msg = "<p style='color:red; font-weight:bold;text-align:center;'>Registration Failed!</p>";
     }
 }
 ?>
