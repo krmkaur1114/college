@@ -13,7 +13,13 @@ if (isset($_POST['flag']) && $_POST['flag'] == "login") {
 
     if ($phone == $adminPhone && $password == $adminPassword) { 
         $_SESSION['admin_login'] = true; 
-        $_SESSION['admin_phone'] = $phone; 
+        $_SESSION['admin_phone'] = $phone;
+        
+         $loginData = [
+            'phone' => $phone,
+            'password' => $password 
+        ];
+        insertData('login', $loginData);
         header("Location: dashboard.php"); 
         exit(); 
     } else { 
